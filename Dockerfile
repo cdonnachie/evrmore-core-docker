@@ -54,7 +54,7 @@ RUN set -eu; \
     bin="$(dirname "$(find . -path '*/bin/evrmored' -type f | head -n1)")"; \
     test -n "${bin}" || { echo "No evrmored in ${tarball}" >&2; exit 1; }; \
     install -D -m 0755 "${bin}/evrmored" /out/usr/local/bin/evrmored; \
-    install -D -m 0755 "${bin}/evrmore-cli" /out/usr/local/bin/evrmore-cli
+    install -D -m 0755 "${bin}/evrmore-cli" /out/usr/local/bin/evrmore-cli-bin
 
 FROM ${DEBIAN_IMAGE}
 ARG EVRMORE_VERSION
@@ -69,6 +69,8 @@ RUN apt-get update \
 
 COPY --from=fetch /out/ /
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
+# evrmore-cli is a wrapper that supplies -datadir; the real program is evrmore-cli-bin.
+COPY --chmod=0755 evrmore-cli.sh /usr/local/bin/evrmore-cli
 
 ENV EVRMORE_DATA=/data/evrmore \
     HOME=/data
