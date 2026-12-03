@@ -60,7 +60,7 @@ FROM ${DEBIAN_IMAGE}
 ARG EVRMORE_VERSION
 LABEL org.opencontainers.image.title="Evrmore Core" \
       org.opencontainers.image.version="${EVRMORE_VERSION}" \
-      org.opencontainers.image.source="https://github.com/EvrmoreOrg/evrmore-core-docker" \
+      org.opencontainers.image.source="https://github.com/cdonnachie/evrmore-core-docker" \
       org.opencontainers.image.licenses="MIT"
 
 RUN apt-get update \
